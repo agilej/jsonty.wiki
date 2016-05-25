@@ -196,7 +196,8 @@ You can use different EntityMapper for same entity with different scenarios.
             exposer.expose(account.getId()).withName("id);
         }
   }
-
+```
+```java
   class DetailAccountMapping implements EntityMapper<Account>{
         public void config(Account account, FieldExposer exposer, Environment env) {
             exposer.expose(account.getLogin()).withName("loginName");
@@ -207,7 +208,9 @@ You can use different EntityMapper for same entity with different scenarios.
             exposer.expose(account.getProfile()).withNameAndMapping("profile", ProfileEntity.class);
         }
   }
+```
 
+```java
   //expose
 
   exposer.expose(accounts).withNameAndMapping("accountSummary", SimpleAccountMapping.class);
