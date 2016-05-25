@@ -193,8 +193,7 @@ You can use different EntityMapper for same entity with different scenarios.
   class SimpleAccountMapping implements EntityMapper<Account>{
         public void config(Account account, FieldExposer exposer, Environment env) {
             exposer.expose(account.getLogin()).withName("loginName");
-            
-            exposer.expose(account.getProfile()).withNameAndMapping("profile", ProfileEntity.class);
+            exposer.expose(account.getId()).withName("id);
         }
   }
 
@@ -204,6 +203,7 @@ You can use different EntityMapper for same entity with different scenarios.
             exposer.expose(account.getAge()).withName("age");
             exposer.expose(account.getAvatar()).withName("avatar");
 
+            //nested entity mapping
             exposer.expose(account.getProfile()).withNameAndMapping("profile", ProfileEntity.class);
         }
   }
