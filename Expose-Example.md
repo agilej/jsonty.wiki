@@ -95,3 +95,91 @@ will output json as
 
 ```
 
+## expose single entity with name
+
+```java
+    Account account = new Account();
+    
+    exposer.expose(account).withNameAndMapping("account", AccountMappingEntity.class);
+```
+
+will output json as
+
+```json
+ {
+    "account": {
+        "username": "xxx",
+        "age":  xx
+    }
+ }
+
+```
+
+## expose single entity without name
+
+```java
+    Account account = new Account();
+    
+    exposer.expose(account).withMapping(AccountMappingEntity.class);
+```
+
+will output json as
+
+```json
+ {
+    "username": "xxx",
+    "age":  xx
+ }
+
+```
+
+## expose iterable entities with name
+
+```java
+    List<Account> accounts = ...;  // or Account[] accounts = ...
+    
+    exposer.expose(accounts).withNameAndMapping("accounts", AccountMappingEntity.class);
+```
+
+will output json as
+
+```json
+ {
+    "accounts": [
+        {
+            "username": "xxx",
+            "age":  xx
+        },
+        {
+            "username": "xxx",
+            "age":  xx
+        }
+    ]
+ }
+
+```
+
+## expose iterable entities without name
+
+```java
+    List<Account> accounts = ...;  // or Account[] accounts = ...
+    
+    exposer.expose(accounts).withMapping(AccountMappingEntity.class);
+```
+
+will output json as
+
+```json
+   [
+        {
+            "username": "xxx",
+            "age":  xx
+        },
+        {
+            "username": "xxx",
+            "age":  xx
+        }
+    ]
+
+
+```
