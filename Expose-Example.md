@@ -109,7 +109,7 @@ will output json as
  {
     "account": {
         "username": "xxx",
-        "age":  xx
+        "age":  20
     }
  }
 
@@ -128,7 +128,7 @@ will output json as
 ```json
  {
     "username": "xxx",
-    "age":  xx
+    "age":  30
  }
 
 ```
@@ -148,11 +148,11 @@ will output json as
     "accounts": [
         {
             "username": "xxx",
-            "age":  xx
+            "age":  20
         },
         {
             "username": "xxx",
-            "age":  xx
+            "age":  30
         }
     ]
  }
@@ -173,11 +173,11 @@ will output json as
    [
         {
             "username": "xxx",
-            "age":  xx
+            "age":  20
         },
         {
             "username": "xxx",
-            "age":  xx
+            "age":  30
         }
     ]
 
