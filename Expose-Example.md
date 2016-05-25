@@ -183,3 +183,39 @@ will output json as
 
 
 ```
+
+## expose entity with different mapping
+
+You can use different EntityMapper for same entity with different scenarios.
+
+```java
+
+  class SimpleAccountMapping implements EntityMapper<Account>{
+        public void config(Account account, FieldExposer exposer, Environment env) {
+            exposer.expose(account.getLogin()).withName("loginName");
+            
+            exposer.expose(account.getProfile()).withNameAndMapping("profile", ProfileEntity.class);
+        }
+  }
+
+  class DetailAccountMapping implements EntityMapper<Account>{
+        public void config(Account account, FieldExposer exposer, Environment env) {
+            exposer.expose(account.getLogin()).withName("loginName");
+            exposer.expose(account.getAge()).withName("age");
+            exposer.expose(account.getAvatar()).withName("avatar");
+
+            exposer.expose(account.getProfile()).withNameAndMapping("profile", ProfileEntity.class);
+        }
+  }
+
+  //expose
+
+  exposer.expose(accounts).withNameAndMapping("accountSummary", SimpleAccountMapping.class);
+
+  exposer.expose(accounts).withNameAndMapping("accountDetail", DetailAccountMapping.class);
+
+```
+
+## nested entity mapping
+
+You can use one entity mapper in another entity mapper, the above example shows how to use `ProfileEntity` in `DetailAccountMapping`
