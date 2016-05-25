@@ -184,7 +184,7 @@ will output json as
 
 ```
 
-## expose entity with different mapping
+## expose same entity with different mapping
 
 You can use different EntityMapper for same entity with different scenarios.
 
@@ -212,7 +212,6 @@ You can use different EntityMapper for same entity with different scenarios.
 
 ```java
   //expose
-
   exposer.expose(accounts).withNameAndMapping("accountSummary", SimpleAccountMapping.class);
 
   exposer.expose(accounts).withNameAndMapping("accountDetail", DetailAccountMapping.class);
